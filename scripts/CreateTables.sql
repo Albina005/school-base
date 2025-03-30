@@ -38,9 +38,12 @@ create table if not exists Submitted_Assignments (
 	student_id integer references Students(student_id),
 	expert_id integer references Experts(expert_id),
 	submission_date timestamptz not null,
-	grade integer
-);
-
+	grade integer,
+	
+	previous_submission_id integer,
+	corrected_by_submission_id integer
+	);
+	
 -- связь заданий и экспертов
 create table if not exists Assignments_Experts (
 	unique_id serial primary key,
@@ -48,7 +51,7 @@ create table if not exists Assignments_Experts (
 	expert_id integer references Experts(expert_id)
 );
 
--- связь учеников и предметов
+-- связь учеников и предметовsubmission_date
 create table if not exists Students_Subject (
 	unique_id serial primary key,
 	student_id integer references Students(student_id),

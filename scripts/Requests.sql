@@ -105,4 +105,12 @@ group by s1.student_id, student1, s2.student_id, student2
 having count(*) >= 2
 order by common_subjects_count desc;
 
+-- 11) Ученики, которые сдали работу несколько раз
 
+select s.name || ' ' || s.surname as name, a.title as assignment_title, count(sa.submitted_id) as number 
+from submitted_assignments sa 
+join students s on sa.student_id = s.student_id
+join assignments a on sa.assignment_id = a.assignment_id
+where sa.previous_submission_id != 0
+group by sa.student_id, s.name, s.surname, a.title
+having count(sa.submitted_id) >= 1;
